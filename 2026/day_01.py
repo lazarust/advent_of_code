@@ -16,9 +16,8 @@ def main() -> None:
         else:
             dict_map[num] += 1
 
-    print(sorted(dict_map.items(), key=lambda i: i[1], reverse=True)[:3])
     sum = 1
-    for x, y in sorted(dict_map.items(), key=lambda i: i[1], reverse=True)[:3]:
+    for x, y in sorted(dict_map.items(), key=lambda i: i[1], reverse=False)[:3]:
         sum *= int(x)
 
     print(sum)
