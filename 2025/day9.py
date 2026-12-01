@@ -27,7 +27,7 @@ def main() -> None:
 
     max_area = 0
     for i, (x1, y1) in enumerate(cords):
-        for (x2, y2) in cords[:i]:
+        for x2, y2 in cords[:i]:
             rect = box(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))
             if poly.contains(rect):
                 area = (abs(x2 - x1) + 1) * (abs(y2 - y1) + 1)
