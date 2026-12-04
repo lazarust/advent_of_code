@@ -48,6 +48,30 @@ def main() -> None:
 
     print(f"Part 1: {count}")
 
+    trees = []
+    for col_num in trees_per_col:
+        for row_num in trees_per_col[col_num]:
+            trees.append((row_num, col_num))
+    trees.sort()
+
+    count = 0
+    for i, (row_num, col_num) in enumerate(trees):
+        for second_row_num, second_col_num in trees[i + 1 :]:
+            if second_col_num > col_num:
+                row_dist = second_row_num - row_num
+                col_dist = second_col_num - col_num
+                third_col = col_num - row_dist
+                fourth_col = second_col_num - row_dist
+                if (
+                    third_col in trees_per_col
+                    and fourth_col in trees_per_col
+                    and row_num + col_dist in trees_per_col[third_col]
+                    and second_row_num + col_dist in trees_per_col[fourth_col]
+                ):
+                    count += 1
+
+    print(f"Part 2: {count}")
+
 
 if __name__ == "__main__":
     main()
